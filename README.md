@@ -1,219 +1,137 @@
-# DarshanEase - Temple Darshan Ticket Booking App
-## Full-Stack MERN Application
+# 🛕 DarshanEase — Temple Darshan Ticket Booking App
+
+A full-stack **MERN** web application for booking darshan tickets at temples across India.
+
+**Live Repo:** https://github.com/Ayush-Nema1/BookDarshanOnline
 
 ---
 
-## Project Structure
+## 👥 Team Setup — Kaise Chalayein
 
-```
-darshanease/
-├── backend/
-│   ├── config/
-│   │   └── db.js                  # MongoDB connection
-│   ├── controllers/
-│   │   ├── authController.js      # Register, Login, Profile
-│   │   ├── templeController.js    # Temple CRUD
-│   │   ├── slotController.js      # DarshanSlot CRUD
-│   │   ├── bookingController.js   # Booking logic
-│   │   └── donationController.js  # Donation logic
-│   ├── middleware/
-│   │   ├── auth.js                # JWT protect + role authorize
-│   │   └── errorHandler.js        # Centralized error handling
-│   ├── models/
-│   │   ├── User.js
-│   │   ├── Temple.js
-│   │   ├── DarshanSlot.js
-│   │   ├── Booking.js
-│   │   └── Donation.js
-│   ├── routes/
-│   │   ├── auth.js
-│   │   ├── temples.js
-│   │   ├── slots.js
-│   │   ├── bookings.js
-│   │   └── donations.js
-│   ├── .env.example
-│   ├── package.json
-│   └── server.js                  # Express app entry point
-│
-└── frontend/
-    ├── public/
-    │   └── index.html
-    ├── src/
-    │   ├── components/
-    │   │   ├── Navbar.js
-    │   │   └── PrivateRoute.js
-    │   ├── context/
-    │   │   └── AuthContext.js     # Global auth state (React Context)
-    │   ├── pages/
-    │   │   ├── Home.js
-    │   │   ├── Login.js
-    │   │   ├── Register.js
-    │   │   ├── Temples.js
-    │   │   ├── TempleDetail.js    # Slot browsing + booking
-    │   │   ├── MyBookings.js
-    │   │   ├── Donations.js
-    │   │   ├── Profile.js
-    │   │   └── Admin.js
-    │   ├── services/
-    │   │   └── api.js             # All Axios API calls
-    │   ├── App.js                 # Routes
-    │   └── index.js
-    └── package.json
-```
+### Prerequisites (Pehle Install Karo)
+- [Node.js v16+](https://nodejs.org/)
+- [MongoDB Community Server](https://www.mongodb.com/try/download/community)
+- [Git](https://git-scm.com/)
 
 ---
 
-## Quick Start
-
-### Prerequisites
-- Node.js v16+
-- MongoDB (local or MongoDB Atlas)
-- npm
-
----
-
-### 1. Clone / Download the project
-
+### Step 1 — Project Clone Karo
 ```bash
-cd darshanease
+git clone https://github.com/Ayush-Nema1/BookDarshanOnline.git
+cd BookDarshanOnline
 ```
 
----
-
-### 2. Backend Setup
-
+### Step 2 — Backend Setup
 ```bash
 cd backend
 npm install
 ```
 
-Create your `.env` file:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env`:
-
+`.env` file banao `backend/` folder mein:
 ```
 PORT=5000
 MONGO_URI=mongodb://localhost:27017/darshanease
-JWT_SECRET=your_secret_key_here
+JWT_SECRET=darshanease_secret_2024
 JWT_EXPIRE=7d
 NODE_ENV=development
 ```
 
-Start backend:
-
+Database seed karo (temples + slots + admin account):
 ```bash
-npm run dev       # development (nodemon)
-npm start         # production
+node seed.js
 ```
 
-Backend runs at: **http://localhost:5000**
+Backend start karo:
+```bash
+npm run dev
+```
+✅ Backend runs at: **http://localhost:5000**
 
 ---
 
-### 3. Frontend Setup
-
+### Step 3 — Frontend Setup
+New terminal mein:
 ```bash
-cd ../frontend
+cd frontend
 npm install
 npm start
 ```
-
-Frontend runs at: **http://localhost:3000**
-
-The `"proxy": "http://localhost:5000"` in frontend `package.json` forwards all `/api` calls to the backend automatically.
+✅ Frontend runs at: **http://localhost:3000**
 
 ---
 
-## API Endpoints Reference
+## 🔐 Login Credentials
 
-### Auth Routes (`/api/auth`)
-| Method | Route | Access | Description |
-|--------|-------|--------|-------------|
-| POST | /register | Public | Register new user |
-| POST | /login | Public | Login and get JWT |
-| GET | /me | Private | Get current user profile |
-| PUT | /me | Private | Update profile |
-
-### Temple Routes (`/api/temples`)
-| Method | Route | Access | Description |
-|--------|-------|--------|-------------|
-| GET | / | Public | List all temples (supports ?search=&state=) |
-| GET | /:id | Public | Get single temple |
-| POST | / | Admin | Create temple |
-| PUT | /:id | Admin | Update temple |
-| DELETE | /:id | Admin | Deactivate temple |
-
-### Slot Routes (`/api/slots`)
-| Method | Route | Access | Description |
-|--------|-------|--------|-------------|
-| GET | / | Public | Get slots (?temple=id&date=YYYY-MM-DD) |
-| POST | / | Admin/Organizer | Create slot |
-| PUT | /:id | Admin/Organizer | Update slot |
-| DELETE | /:id | Admin | Delete slot |
-
-### Booking Routes (`/api/bookings`)
-| Method | Route | Access | Description |
-|--------|-------|--------|-------------|
-| POST | / | User | Create booking |
-| GET | /my | User | Get own bookings |
-| PUT | /:id/cancel | User | Cancel booking |
-| GET | / | Admin | Get all bookings |
-
-### Donation Routes (`/api/donations`)
-| Method | Route | Access | Description |
-|--------|-------|--------|-------------|
-| POST | / | User | Make donation |
-| GET | /my | User | Get own donations |
-| GET | / | Admin | Get all donations |
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@darshanease.com | admin123 |
+| User | Register karke banao | - |
 
 ---
 
-## User Roles
+## 📁 Project Structure
 
-| Role | Permissions |
-|------|-------------|
-| USER | Register, Login, Browse temples/slots, Book darshan, Cancel booking, Donate |
-| ORGANIZER | All USER permissions + Create/Update slots |
-| ADMIN | All permissions + Manage temples, View all bookings and donations |
-
-To make a user ADMIN, update their role directly in MongoDB:
-```js
-db.users.updateOne({ email: "admin@example.com" }, { $set: { role: "ADMIN" } })
+```
+BookDarshanOnline/
+├── backend/
+│   ├── config/         → MongoDB connection
+│   ├── controllers/    → Auth, Temple, Slot, Booking, Donation logic
+│   ├── middleware/     → JWT auth + error handler
+│   ├── models/         → User, Temple, DarshanSlot, Booking, Donation
+│   ├── routes/         → All API routes
+│   ├── seed.js         → Sample data script
+│   └── server.js       → Express app entry point
+│
+└── frontend/
+    └── src/
+        ├── components/ → Navbar, PrivateRoute
+        ├── context/    → AuthContext (global state)
+        ├── pages/      → Home, Login, Register, Temples, Booking, Admin
+        └── services/   → Axios API calls
 ```
 
 ---
 
-## Testing with Postman
+## 🌐 API Endpoints
 
-1. Register a user: `POST /api/auth/register`
-2. Login: `POST /api/auth/login` → copy the `token`
-3. Set `Authorization: Bearer <token>` header for protected routes
-4. Create a temple (as ADMIN): `POST /api/temples`
-5. Create a slot: `POST /api/slots`
-6. Book: `POST /api/bookings`
-
----
-
-## MongoDB Collections
-
-- **users** – User accounts with hashed passwords and roles
-- **temples** – Temple details (name, location, deity, timings)
-- **darshanslots** – Available time slots linked to temples
-- **bookings** – User bookings with seat deduction logic
-- **donations** – Donation records linked to users and temples
+| Method | Route | Access | Description |
+|--------|-------|--------|-------------|
+| POST | /api/auth/register | Public | Register |
+| POST | /api/auth/login | Public | Login |
+| GET | /api/temples | Public | All temples |
+| GET | /api/slots?temple=id&date=YYYY-MM-DD | Public | Available slots |
+| POST | /api/bookings | User | Book darshan |
+| GET | /api/bookings/my | User | My bookings |
+| PUT | /api/bookings/:id/cancel | User | Cancel booking |
+| POST | /api/donations | User | Make donation |
+| GET | /api/bookings | Admin | All bookings |
 
 ---
 
-## Tech Stack
+## 🛠️ Tech Stack
 
 | Layer | Technology |
-|-------|-----------|
-| Frontend | React.js 18, React Router v6, Axios, Bootstrap 5, React Toastify |
-| Backend | Node.js, Express.js 4 |
-| Database | MongoDB with Mongoose ODM |
-| Auth | JWT (jsonwebtoken) + bcryptjs |
+|-------|------------|
+| Frontend | React.js 18, React Router v6, Bootstrap 5, Axios |
+| Backend | Node.js, Express.js |
+| Database | MongoDB + Mongoose |
+| Auth | JWT + bcryptjs |
 | Dev Tools | nodemon, morgan, dotenv |
+
+---
+
+## ✨ Features
+
+- 🔐 JWT Authentication with Role-Based Access (USER / ADMIN / ORGANIZER)
+- 🛕 Browse temples across India
+- 📅 View available darshan slots by date
+- 🎟️ Book darshan tickets with seat management
+- ❌ Cancel bookings
+- 🪔 Make donations to temples
+- ⚙️ Admin panel — manage temples, slots, bookings, donations
+
+---
+
+## 👨‍💻 Developer
+
+**Ayush Nema** — [GitHub](https://github.com/Ayush-Nema1)
